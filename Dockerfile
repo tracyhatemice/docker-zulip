@@ -2,7 +2,7 @@
 # Zulip development environment image and use
 # tools/build-release-tarball to generate a production release tarball
 # from the provided Git ref.
-FROM ubuntu:24.04 AS base
+FROM ubuntu:26.04 AS base
 
 # Set up working locales and upgrade the base image
 ENV LANG="C.UTF-8"
@@ -29,7 +29,7 @@ WORKDIR /home/zulip
 ARG ZULIP_GIT_URL=https://github.com/zulip/zulip.git
 ARG ZULIP_GIT_REF=13.5
 
-LABEL org.opencontainers.image.source="https://github.com/zulip/docker-zulip"
+LABEL org.opencontainers.image.source="https://github.com/tracyhatemice/docker-zulip"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Zulip Server"
 LABEL org.opencontainers.image.version="$ZULIP_GIT_REF"
