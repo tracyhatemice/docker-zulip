@@ -1,7 +1,8 @@
 ---
-name: Build and push images to ghcr.io/zulip/zulip-server
+name: Build and push images to ghcr.io/tracyhatemice/zulip-server
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -16,11 +17,11 @@ on:
 permissions: {}
 
 env:
-  PACKAGE_NAME: ghcr.io/zulip/zulip-server
+  PACKAGE_NAME: ghcr.io/tracyhatemice/zulip-server
 
 jobs:
   build:
-    if: github.repository_owner == 'zulip'
+    if: github.repository_owner == 'tracyhatemice'
     strategy:
       fail-fast: false
       matrix:
@@ -54,7 +55,7 @@ jobs:
             type=match,pattern=(\d+\.\d+-\d+),group=1
           labels: |
             org.opencontainers.image.description=Zulip Server
-            io.artifacthub.package.readme-url=https://raw.githubusercontent.com/zulip/docker-zulip/${{ github.sha }}/README.md
+            io.artifacthub.package.readme-url=https://raw.githubusercontent.com/tracyhatemice/docker-zulip/${{ github.sha }}/README.md
           annotations: |
             org.opencontainers.image.description=Zulip Server
         env:
@@ -89,8 +90,8 @@ jobs:
           annotations: ${{ steps.meta.outputs.annotations }}
           build-args: |
             ${{ steps.tip-sha.outputs.override }}
-          cache-from: type=registry,ref=ghcr.io/zulip/zulip-server:buildcache-${{ env.PLATFORM_PAIR }}
-          cache-to: type=registry,ref=ghcr.io/zulip/zulip-server:buildcache-${{ env.PLATFORM_PAIR }},mode=max
+          cache-from: type=registry,ref=${{ env.PACKAGE_NAME }}:buildcache-${{ env.PLATFORM_PAIR }}
+          cache-to: type=registry,ref=${{ env.PACKAGE_NAME }}:buildcache-${{ env.PLATFORM_PAIR }},mode=max
           outputs: type=image,push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
@@ -132,7 +133,7 @@ jobs:
             type=ref,event=branch
             type=match,pattern=(\d+\.\d+-\d+),group=1
           annotations: |
-            io.artifacthub.package.readme-url=https://raw.githubusercontent.com/zulip/docker-zulip/${{ github.sha }}/README.md
+            io.artifacthub.package.readme-url=https://raw.githubusercontent.com/tracyhatemice/docker-zulip/${{ github.sha }}/README.md
             org.opencontainers.image.description=Zulip Server
         env:
           DOCKER_METADATA_ANNOTATIONS_LEVELS: index
@@ -166,7 +167,7 @@ jobs:
           STEPS_META_OUTPUTS_VERSION: ${{ steps.meta.outputs.version }}
 
   release:
-    if: github.ref_type == 'tag' && github.repository_owner == 'zulip'
+    if: github.ref_type == 'tag' && github.repository_owner == 'tracyhatemice'
     runs-on: ubuntu-latest
     needs:
       - merge
